@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}MovieRecom — Intelligent Content Similarity Matcher{% endblock %}</title>
+  
+  <!-- Premium Fonts Setup (Outfit & Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}">
+      <div class="brand-logo">M</div>
+      <span class="brand-text">MovieRecom</span>
+    </a>
+    <span class="brand-tag">Vector Similarity Engine</span>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      MovieRecom ML Pipeline: TF-IDF feature extraction &amp; Truncated SVD dimensionality reduction. 
+      <br>
+      Similarity matches are calculated at query-time via cosine vector products. Trained over TMDB movie metadata.
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}No Match Found — MovieRecom{% endblock %}
+{% block content %}
+<section class="hero hero--error">
+  <p class="hero-eyebrow">Search Error</p>
+  <h1 class="hero-title">Index Miss:<br>"{{ query }}"</h1>
+  <p class="hero-sub">We couldn't find this exact movie in our index catalog. Try checking the spelling, or type a shorter keyword to see suggestions in the autocomplete dropdown list.</p>
+  <a class="chip chip--link" href="{{ url_for('index') }}">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="transform: rotate(180deg); margin-right: 4px; display: inline-block; vertical-align: middle;">
+      <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Return to Search
+  </a>
+</section>
+{% endblock %}

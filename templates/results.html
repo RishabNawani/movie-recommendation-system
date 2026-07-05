@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Films similar to {{ movie.title }} — MovieRecom{% endblock %}
+{% block content %}
+
+<section class="source-movie">
+  <a class="back-link" href="{{ url_for('index') }}">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="transform: rotate(180deg); margin-right: 4px;">
+      <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    New Search
+  </a>
+  
+  <p class="source-eyebrow">Source Selection</p>
+  <h1 class="source-title">{{ movie.title }}</h1>
+  
+  <div class="source-meta">
+    {% if movie.genres %}<span class="pill">{{ movie.genres }}</span>{% endif %}
+    {% if movie.release_date %}<span class="meta-item">{{ movie.release_date[:4] }}</span>{% endif %}
+    {% if movie.vote_average %}<span class="meta-item">&#9733; {{ "%.1f"|format(movie.vote_average) }}</span>{% endif %}
+    {% if movie.runtime and movie.runtime == movie.runtime %}<span class="meta-item">{{ movie.runtime|int }} min</span>{% endif %}
+  </div>
+  
+  {% if movie.tagline %}<p class="source-tagline">&ldquo;{{ movie.tagline }}&rdquo;</p>{% endif %}
+  {% if movie.overview %}<p class="source-overview">{{ movie.overview }}</p>{% endif %}
+</section>
+
+<section class="results">
+  <h2 class="results-title">Semantic Matches Found (Top {{ recommendations|length }})</h2>
+  
+  <div class="card-grid">
+    {% for m in recommendations %}
+    <article class="card">
+      <div class="card-top">
+        <div class="match-dial" style="--pct: {{ (m.similarity * 100)|round|int }}">
+          <span class="match-dial-num">{{ (m.similarity * 100)|round|int }}<small>%</small></span>
+        </div>
+        <div class="card-heading">
+          <h3>{{ m.title }}</h3>
+          <div class="card-meta">
+            {% if m.release_date %}<span>{{ m.release_date[:4] }}</span>{% endif %}
+            {% if m.vote_average %}<span>&#9733; {{ "%.1f"|format(m.vote_average) }} ({{ "{:,}".format(m.vote_count|int) }} votes)</span>{% endif %}
+          </div>
+        </div>
+      </div>
+      
+      {% if m.genres %}<p class="card-genres">{{ m.genres }}</p>{% endif %}
+      {% if m.overview %}<p class="card-overview">{{ m.overview[:160] }}{% if m.overview|length > 160 %}&hellip;{% endif %}</p>{% endif %}
+      
+      <div class="card-links">
+        <a href="https://www.google.com/search?q={{ m.title|urlencode }}+movie" target="_blank" rel="noopener noreferrer">Search Info</a>
+        <a href="https://www.imdb.com/find/?q={{ m.title|urlencode }}" target="_blank" rel="noopener noreferrer">IMDb Link</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
