@@ -16,10 +16,10 @@ tags:
 # 🎬 MovieRecom — Movie Recommendation System
 
 <p align="center">
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/PYTHON-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"></a>
-  <a href="https://flask.palletsprojects.com/"><img src="https://img.shields.io/badge/FLASK-APP-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/LICENSE-MIT-yellow?style=for-the-badge" alt="License"></a>
-  <a href="https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata"><img src="https://img.shields.io/badge/DATASET-TMDB_5K-green?style=for-the-badge" alt="Dataset"></a>
+  <img src="https://img.shields.github.io/badge/PYTHON-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.github.io/badge/FLASK-APP-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.github.io/badge/LICENSE-MIT-yellow?style=for-the-badge" alt="License">
+  <img src="https://img.shields.github.io/badge/DATASET-TMDB_5K-green?style=for-the-badge" alt="Dataset">
 </p>
 
 <p align="center">
@@ -136,7 +136,7 @@ MovieRecom processes movie metadata using text vectorization and dimensionality 
 [Metadata Feature Soup] (Genres + Keywords + Tagline + Overview)
         │
         ▼
-[TF-IDF Vectorizer] (Extracts sparse vocabulary weights)
+[Topic Vector Extraction] (TF-IDF Vectorizer)
         │
         ▼
 [Truncated SVD (200 Dim)] (Reduces dimensions and extracts latent concepts)
@@ -234,6 +234,3 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Open Source Machine Learning Ecosystem**: Heartfelt gratitude to the creators and maintainers of the Python machine learning stack (specifically `scikit-learn`, `pandas`, `numpy`, and `joblib`) that powers the core engine.
 - **Web & Core Utilities**: Thanks to the developers of `Flask` and the broader open-source community for making accessible frameworks and utility libraries.
 - **Latent Semantic Analysis**: Inspired by standard LSA/LSI methodologies used in text indexing and semantic search algorithms.
- 
-  
- 
