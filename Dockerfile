@@ -21,11 +21,11 @@ COPY . .
 # Run the training pipeline to generate the model artifacts
 RUN python training/train.py --input data/tmdb_5000_movies.csv --output models
 
-# Expose the application port (Render/Hugging Face will map this automatically)
-EXPOSE 8000
+# Expose port 7860 (Hugging Face Spaces requires port 7860)
+EXPOSE 7860
 
-# Set environment variable for Production Port
-ENV PORT=8000
+# Set environment variable for port 7860
+ENV PORT=7860
 
-# Start the Flask application using Gunicorn for production
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]
+# Start the Flask application using Gunicorn on port 7860
+CMD ["gunicorn", "--bind", "0.0.0.0:7860", "app:app"]
