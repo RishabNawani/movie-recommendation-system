@@ -20,5 +20,5 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          git remote add space https://RishabNawani:$HF_TOKEN@huggingface.co/spaces/RishabNawani/movierecom
+          git remote add space https://RishabNawani:$HF_TOKEN@huggingface.co/spaces/evildeadloc/MovieRecom
           git push --force space main
